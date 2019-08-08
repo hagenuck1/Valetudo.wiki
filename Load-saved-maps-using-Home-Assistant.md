@@ -50,7 +50,18 @@ Wait 30 seconds and have a look in Valetudo > Map. The new map should be showed 
 1. Create a folder called `ssh` in the `/config` directory. 
 2. Copy the ssh file for example `id_rsa` into this folder. 
 
-## Reload map using Home Assistant
+## Prepare home assistant to reload the map
 You have to reload the map from Home Assistant using shell_command.  
 1. create new shell_command 
 ```
+shell_command:
+  roborock_floor1: 'ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i /config/ssh/id_rsa root@rockrobo.fritz.box "bash ../mnt/data/valetudo/maps/floor1.sh"'
+```
+2. Done
+
+## Load the map using home assistant
+1. You only have to run  `shell_command.roborock_floor1` in home assistant
+2. **WAIT 30 seconds before start a new clean, otherwise the Roborock will reset because it didn’t load the new map completely!!!** 
+
+# BACKUP!!!!
+To prevent loosing all your data make a backup of the `mnt/data/valetudo/maps` Folder. Otherwise this would be gone, when your roborock resets! 
