@@ -39,3 +39,18 @@ service rrwatchdoge restart
 These floors do not need a charger! Be patient, where you place the roborock, when creating the map, as the roborock will return there when finishing cleanings on that floor!
 
 7. If you'd like to save a different floor you have delete the persistent data using the Valetudo > Settings > Persistent Data > "Reset Map" Button. Then repeat step 1-5.
+
+# Loading saved maps
+## Local test on the Roborock
+`bash ../mnt/data/valetudo/maps/floor1.sh` 
+
+Wait 30 seconds and have a look in Valetudo > Map. The new map should be showed then. 
+
+## Prepare Home Assistant SSH access to the Roborock
+1. Create a folder called `ssh` in the `/config` directory. 
+2. Copy the ssh file for example `id_rsa` into this folder. 
+
+## Reload map using Home Assistant
+You have to reload the map from Home Assistant using shell_command.  
+1. create new shell_command 
+```
