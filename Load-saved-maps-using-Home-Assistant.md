@@ -9,7 +9,7 @@ With the help of this manual it is possible to load previously manually saved ma
 * SSH-Access to the Roborock
 * SSH-Access to Home Assistant
 
-## Save Maps the maps Roborock
+## Save the Roborock maps 
 Best Practice is to start a full cleaning with all doors open, so you always could revert to a map without closed doors!
 1. Start a full cleaning
 2. Draw No-Go Zones & walls if needed.
@@ -49,6 +49,8 @@ Wait 30 seconds and have a look in Valetudo > Map. The new map should be showed 
 ## Prepare Home Assistant SSH access to the Roborock
 1. Create a folder called `ssh` in the `/config` directory. 
 2. Copy the ssh file for example `id_rsa` into this folder. 
+3. Access this folder using ssh and set the rights of the file:
+`chmod +400 id_rsa`
 
 ## Prepare home assistant to reload the map
 You have to reload the map from Home Assistant using shell_command.  
