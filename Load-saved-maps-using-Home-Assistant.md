@@ -4,6 +4,7 @@
 With the help of this manual it is possible to load previously manually saved maps using a shell_command in home assistant to run a script on the Roborock S5.
 
 ## Requirements
+* Roborock S5 (Xiaomi mi robot doesn't have persistent maps!)
 * ssh keypair WITHOUT a password!
 * Home Assistant 
 * SSH-Access to the Roborock
@@ -64,6 +65,10 @@ shell_command:
 ## Load the map using home assistant
 1. You only have to run  `shell_command.roborock_floor1` in home assistant
 2. **WAIT 30 seconds before start a new clean, otherwise the Roborock will reset because it didn’t load the new map completely!!!** 
+
+## Give feedback
+Give feedback if you have problems loading/ saving the map or if you see any crashes/ resets while loading a map.
+If it's confirmed working this PR (https://github.com/Hypfer/Valetudo/pull/317) using this way to save/load maps may be merged.
 
 # BACKUP!!!!
 To prevent loosing all your data make a backup of the `mnt/data/valetudo/maps` Folder. Otherwise this would be gone, when your roborock resets! 
